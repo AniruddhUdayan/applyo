@@ -48,29 +48,29 @@ export default function MovieDetailsModal({ isOpen, onClose, imdbId }: MovieDeta
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black bg-opacity-50">
-      <div className="bg-white rounded-lg max-w-4xl w-full max-h-[90vh] overflow-y-auto">
-        <div className="sticky top-0 bg-white border-b border-gray-200 px-6 py-4 flex items-center justify-between">
-          <div className="flex items-center gap-3">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-black bg-opacity-50">
+      <div className="bg-white rounded-lg w-full max-w-4xl max-h-[95vh] sm:max-h-[90vh] overflow-y-auto">
+        <div className="sticky top-0 bg-white border-b border-gray-200 px-4 sm:px-6 py-3 sm:py-4">
+          <div className="flex items-center justify-between mb-2">
             <button
               onClick={onClose}
-              className="flex items-center gap-2 px-4 py-2 text-gray-700 hover:text-gray-900 hover:bg-gray-100 rounded-lg transition-colors duration-200 font-medium border border-gray-200"
+              className="flex items-center gap-2 px-3 py-2 text-gray-700 hover:text-gray-900 hover:bg-gray-100 rounded-lg transition-colors duration-200 font-medium border border-gray-200 text-xs sm:text-sm"
             >
-              <ArrowLeft className="w-4 h-4" />
-              <span className="text-sm font-semibold">Back to Search</span>
+              <ArrowLeft className="w-3 h-3 sm:w-4 sm:h-4" />
+              <span className="font-semibold">Back to Search</span>
+            </button>
+            <button
+              onClick={onClose}
+              className="p-2 hover:bg-gray-100 rounded-full transition-colors duration-200"
+              title="Close"
+            >
+              <X className="w-4 h-4 sm:w-5 sm:h-5" />
             </button>
           </div>
-          <h2 className="text-xl font-semibold text-gray-900 absolute left-1/2 transform -translate-x-1/2">Movie Details</h2>
-          <button
-            onClick={onClose}
-            className="p-2 hover:bg-gray-100 rounded-full transition-colors duration-200"
-            title="Close"
-          >
-            <X className="w-5 h-5" />
-          </button>
+          <h2 className="text-lg sm:text-xl font-semibold text-gray-900 text-center">Movie Details</h2>
         </div>
 
-        <div className="p-6">
+        <div className="p-3 sm:p-6">
           {loading && (
             <div className="flex items-center justify-center py-12">
               <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600"></div>
@@ -78,57 +78,57 @@ export default function MovieDetailsModal({ isOpen, onClose, imdbId }: MovieDeta
           )}
 
           {error && (
-            <div className="text-center py-12">
-              <p className="text-red-600 text-lg">{error}</p>
+            <div className="text-center py-8 sm:py-12">
+              <p className="text-red-700 text-base sm:text-lg font-semibold">{error}</p>
             </div>
           )}
 
           {movie && movie.Response !== 'False' && (
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              <div className="md:col-span-1">
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-6">
+              <div className="lg:col-span-1 flex justify-center lg:justify-start">
                 {movie.Poster && movie.Poster !== 'N/A' ? (
                   <Image
                     src={movie.Poster}
                     alt={movie.Title}
-                    width={300}
-                    height={450}
-                    className="w-full rounded-lg shadow-lg"
+                    width={250}
+                    height={375}
+                    className="w-full max-w-[250px] sm:max-w-[300px] rounded-lg shadow-lg"
                   />
                 ) : (
-                  <div className="aspect-[2/3] bg-gray-200 rounded-lg flex items-center justify-center">
-                    <span className="text-gray-500">No poster available</span>
+                  <div className="w-full max-w-[250px] sm:max-w-[300px] aspect-[2/3] bg-gray-200 rounded-lg flex items-center justify-center">
+                    <span className="text-gray-500 text-sm">No poster available</span>
                   </div>
                 )}
               </div>
 
-              <div className="md:col-span-2 space-y-4">
+              <div className="lg:col-span-2 space-y-3 sm:space-y-4">
                 <div>
-                  <h1 className="text-3xl font-bold text-gray-900 mb-2">{movie.Title}</h1>
-                  <div className="flex flex-wrap gap-4 text-sm text-gray-600 mb-4">
+                  <h1 className="text-xl sm:text-2xl lg:text-3xl font-bold text-gray-900 mb-2 text-center lg:text-left">{movie.Title}</h1>
+                  <div className="flex flex-wrap gap-2 sm:gap-4 text-xs sm:text-sm text-gray-700 mb-3 sm:mb-4 justify-center lg:justify-start">
                     <div className="flex items-center gap-1">
-                      <Calendar className="w-4 h-4" />
-                      <span>{movie.Year}</span>
+                      <Calendar className="w-3 h-3 sm:w-4 sm:h-4" />
+                      <span className="font-medium">{movie.Year}</span>
                     </div>
                     <div className="flex items-center gap-1">
-                      <Clock className="w-4 h-4" />
-                      <span>{movie.Runtime}</span>
+                      <Clock className="w-3 h-3 sm:w-4 sm:h-4" />
+                      <span className="font-medium">{movie.Runtime}</span>
                     </div>
                     <div className="flex items-center gap-1">
-                      <Globe className="w-4 h-4" />
-                      <span>{movie.Language}</span>
+                      <Globe className="w-3 h-3 sm:w-4 sm:h-4" />
+                      <span className="font-medium">{movie.Language}</span>
                     </div>
                     {movie.imdbRating && movie.imdbRating !== 'N/A' && (
                       <div className="flex items-center gap-1">
-                        <Star className="w-4 h-4 text-yellow-500" />
-                        <span>{movie.imdbRating}/10</span>
+                        <Star className="w-3 h-3 sm:w-4 sm:h-4 text-yellow-500" />
+                        <span className="font-medium">{movie.imdbRating}/10</span>
                       </div>
                     )}
                   </div>
-                  <div className="flex flex-wrap gap-2 mb-4">
+                  <div className="flex flex-wrap gap-1 sm:gap-2 mb-3 sm:mb-4 justify-center lg:justify-start">
                     {movie.Genre.split(', ').map((genre, index) => (
                       <span
                         key={index}
-                        className="px-2 py-1 bg-blue-100 text-blue-800 text-xs rounded-full"
+                        className="px-2 py-1 bg-blue-100 text-blue-900 text-xs font-semibold rounded-full"
                       >
                         {genre}
                       </span>
@@ -137,47 +137,47 @@ export default function MovieDetailsModal({ isOpen, onClose, imdbId }: MovieDeta
                 </div>
 
                 <div>
-                  <h3 className="text-lg font-semibold text-gray-900 mb-2">Plot</h3>
-                  <p className="text-gray-700 leading-relaxed">{movie.Plot}</p>
+                  <h3 className="text-base sm:text-lg font-semibold text-gray-900 mb-2 text-center lg:text-left">Plot</h3>
+                  <p className="text-gray-800 leading-relaxed font-medium text-sm sm:text-base text-center lg:text-left">{movie.Plot}</p>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div>
-                    <h4 className="font-semibold text-gray-900 mb-1">Director</h4>
-                    <p className="text-gray-700">{movie.Director}</p>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
+                  <div className="text-center sm:text-left">
+                    <h4 className="font-semibold text-gray-900 mb-1 text-sm sm:text-base">Director</h4>
+                    <p className="text-gray-800 font-medium text-sm sm:text-base">{movie.Director}</p>
                   </div>
-                  <div>
-                    <h4 className="font-semibold text-gray-900 mb-1">Actors</h4>
-                    <p className="text-gray-700">{movie.Actors}</p>
+                  <div className="text-center sm:text-left">
+                    <h4 className="font-semibold text-gray-900 mb-1 text-sm sm:text-base">Actors</h4>
+                    <p className="text-gray-800 font-medium text-sm sm:text-base">{movie.Actors}</p>
                   </div>
-                  <div>
-                    <h4 className="font-semibold text-gray-900 mb-1">Released</h4>
-                    <p className="text-gray-700">{movie.Released}</p>
+                  <div className="text-center sm:text-left">
+                    <h4 className="font-semibold text-gray-900 mb-1 text-sm sm:text-base">Released</h4>
+                    <p className="text-gray-800 font-medium text-sm sm:text-base">{movie.Released}</p>
                   </div>
-                  <div>
-                    <h4 className="font-semibold text-gray-900 mb-1">Rated</h4>
-                    <p className="text-gray-700">{movie.Rated}</p>
+                  <div className="text-center sm:text-left">
+                    <h4 className="font-semibold text-gray-900 mb-1 text-sm sm:text-base">Rated</h4>
+                    <p className="text-gray-800 font-medium text-sm sm:text-base">{movie.Rated}</p>
                   </div>
                 </div>
 
                 {movie.Awards && movie.Awards !== 'N/A' && (
-                  <div>
-                    <div className="flex items-center gap-2 mb-2">
-                      <Award className="w-4 h-4 text-yellow-600" />
-                      <h4 className="font-semibold text-gray-900">Awards</h4>
+                  <div className="text-center lg:text-left">
+                    <div className="flex items-center gap-2 mb-2 justify-center lg:justify-start">
+                      <Award className="w-3 h-3 sm:w-4 sm:h-4 text-yellow-600" />
+                      <h4 className="font-semibold text-gray-900 text-sm sm:text-base">Awards</h4>
                     </div>
-                    <p className="text-gray-700">{movie.Awards}</p>
+                    <p className="text-gray-800 font-medium text-sm sm:text-base">{movie.Awards}</p>
                   </div>
                 )}
 
                 {movie.Ratings && movie.Ratings.length > 0 && (
                   <div>
-                    <h4 className="font-semibold text-gray-900 mb-2">Ratings</h4>
-                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                    <h4 className="font-semibold text-gray-900 mb-3 text-sm sm:text-base text-center lg:text-left">Ratings</h4>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 sm:gap-3">
                       {movie.Ratings.map((rating, index) => (
-                        <div key={index} className="bg-gray-50 p-2 rounded">
-                          <div className="text-xs text-gray-600">{rating.Source}</div>
-                          <div className="font-medium">{rating.Value}</div>
+                        <div key={index} className="bg-white border border-gray-200 p-2 sm:p-3 rounded-lg shadow-sm text-center">
+                          <div className="text-xs sm:text-sm font-semibold text-gray-800 mb-1">{rating.Source}</div>
+                          <div className="text-sm sm:text-lg font-bold text-gray-900">{rating.Value}</div>
                         </div>
                       ))}
                     </div>
